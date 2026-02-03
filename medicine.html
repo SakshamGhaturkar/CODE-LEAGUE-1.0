@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Medicine | City Civil Hospital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-pattern {
+            background-color: #003366;
+            background-image: radial-gradient(#004488 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="Dashboard.html" class="flex-shrink-0 flex items-center gap-2 text-decoration-none">
+                        <i class="fas fa-stethoscope text-blue-600 text-3xl"></i>
+                        <span class="font-bold text-xl text-slate-800">City Civil Hospital <span class="text-blue-600">Gen. Medicine</span></span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="Dashboard.html" class="text-gray-600 hover:text-blue-600 font-medium hidden md:block">Home</a>
+                    <a href="#services" class="text-gray-600 hover:text-blue-600 font-medium hidden md:block">Services</a>
+                    <a href="#doctors" class="text-gray-600 hover:text-blue-600 font-medium hidden md:block">Physicians</a>
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 text-sm font-bold shadow-sm transition">
+                        OPD Schedule
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-pattern text-white py-16 md:py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-10">
+            <div class="md:w-1/2">
+                <span class="bg-blue-500 text-xs font-bold px-2 py-1 rounded text-white uppercase tracking-wider">Primary Care</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight mt-3">
+                    Comprehensive Care <br/> for Your Family.
+                </h1>
+                <p class="text-blue-100 text-lg mb-8 leading-relaxed">
+                    Our General Medicine department is the first point of contact for patients. We specialize in the prevention, diagnosis, and non-surgical treatment of adult diseases, from seasonal fevers to chronic lifestyle conditions.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#doctors" class="bg-white text-blue-900 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition shadow-lg">Consult a Physician</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://img.freepik.com/free-photo/doctor-offering-medical-advice-patient_23-2147796541.jpg" alt="General Medicine Consultation" class="rounded-xl shadow-2xl border-4 border-white/20 max-h-80 w-full object-cover">
+            </div>
+        </div>
+    </div>
+
+    <section id="services" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">What We Treat</h2>
+                <div class="h-1 w-16 bg-blue-600 mx-auto mt-4 rounded"></div>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Expert diagnosis and management for acute and chronic illnesses.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-xl transition hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-red-500 transition-colors">
+                        <i class="fas fa-temperature-high text-red-600 text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Infectious Diseases</h3>
+                    <p class="text-slate-600 text-sm">Diagnosis and treatment of Viral Fevers, Dengue, Malaria, Typhoid, Chickungunya, and Influenza.</p>
+                </div>
+
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-xl transition hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-500 transition-colors">
+                        <i class="fas fa-tint text-blue-600 text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Diabetes Management</h3>
+                    <p class="text-slate-600 text-sm">Comprehensive care for Type 1 & Type 2 Diabetes, insulin management, and diet counseling.</p>
+                </div>
+
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-xl transition hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-green-500 transition-colors">
+                        <i class="fas fa-heart-pulse text-green-600 text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Hypertension (BP)</h3>
+                    <p class="text-slate-600 text-sm">Monitoring and medication for High Blood Pressure to prevent heart attacks and strokes.</p>
+                </div>
+
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-xl transition hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-purple-500 transition-colors">
+                        <i class="fas fa-lungs text-purple-600 text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Respiratory Issues</h3>
+                    <p class="text-slate-600 text-sm">Treatment for Asthma, Bronchitis, COPD, Pneumonia, and seasonal allergies.</p>
+                </div>
+
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-xl transition hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-yellow-500 transition-colors">
+                        <i class="fas fa-vial text-yellow-600 text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Thyroid & Hormones</h3>
+                    <p class="text-slate-600 text-sm">Management of Hypothyroidism, Hyperthyroidism, and other hormonal imbalances.</p>
+                </div>
+
+                <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-xl transition hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-teal-500 transition-colors">
+                        <i class="fas fa-user-shield text-teal-600 text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Preventive Health</h3>
+                    <p class="text-slate-600 text-sm">Full body checkups, vaccinations for adults, and geriatric (elderly) care services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="https://img.freepik.com/free-photo/hospital-room-interior_1232-2296.jpg" alt="General Ward" class="rounded-xl shadow-lg w-full">
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Dedicated 50-Bed General Ward</h2>
+                <p class="text-slate-600 mb-6 text-lg">Our General Medicine department is backed by a fully staffed ward to handle admissions requiring observation and IV treatments.</p>
+                
+                <ul class="space-y-4">
+                    <li class="flex items-center text-slate-700">
+                        <i class="fas fa-check text-green-500 mr-3"></i> 24/7 Nursing Staff & RMO
+                    </li>
+                    <li class="flex items-center text-slate-700">
+                        <i class="fas fa-check text-green-500 mr-3"></i> Attached Pathology Collection Center
+                    </li>
+                    <li class="flex items-center text-slate-700">
+                        <i class="fas fa-check text-green-500 mr-3"></i> Isolation Rooms for Infectious Diseases
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-slate-800 mb-10 text-center">Our Physicians</h2>
+            <div id="medicine-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-white py-10 border-t-4 border-blue-600">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-400 mb-4">Department of General Medicine - City Civil Government Hospital</p>
+            <p class="text-slate-600 text-sm">© 2026 Dept of Health Services. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const grid = document.getElementById('medicine-grid');
+        
+        // Doctor Data for General Medicine
+        const doctors = [
+            { name: "Dr. A. K. Singh", deg: "MD (Internal Medicine)", exp: "22 Years", role: "Head of Medicine" },
+            { name: "Dr. Meera Joshi", deg: "MBBS, DNB (Family Med)", exp: "12 Years", role: "Sr. Consultant" },
+            { name: "Dr. Rahul Deshmukh", deg: "MD, Fellowship in Diabetology", exp: "15 Years", role: "Diabetologist" },
+            { name: "Dr. S. Venkatesh", deg: "MD (Medicine)", exp: "8 Years", role: "Physician" },
+            { name: "Dr. Anjali Patil", deg: "MBBS, AFIH", exp: "10 Years", role: "Resident Medical Officer" }
+        ];
+
+        let html = "";
+        
+        doctors.forEach((doc, index) => {
+            html += `
+                <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex items-center gap-5">
+                    <img src="https://i.pravatar.cc/150?u=${index + 200}" class="w-20 h-20 rounded-full border-2 border-blue-100 object-cover" alt="${doc.name}">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">${doc.name}</h3>
+                        <span class="bg-blue-50 text-blue-700 text-xs font-bold px-2 py-0.5 rounded border border-blue-100">${doc.deg}</span>
+                        <p class="text-slate-500 text-sm mt-1">${doc.role}</p>
+                        <p class="text-slate-400 text-xs mt-1"><i class="fas fa-briefcase mr-1"></i> ${doc.exp} Experience</p>
+                    </div>
+                </div>
+            `;
+        });
+        
+        grid.innerHTML = html;
+    </script>
+
+</body>
+</html>

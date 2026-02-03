@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birth/Death Certificate | City Civil Hospital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- GLOBAL RESET (Fixes the layout issues) --- */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding-top: 80px; /* Space for the fixed header */
+        }
+
+        /* --- OFFICIAL HEADER STYLES --- */
+        header {
+            background-color: #003366; /* Official Hospital Blue */
+            color: white;
+            padding: 15px 30px;
+            width: 100%;
+            height: 80px; /* Fixed height to match body padding */
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .logo-section p {
+            margin: 0;
+            font-size: 11px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .home-btn {
+            background-color: white;
+            color: #003366;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap; /* Prevents text breaking */
+            transition: background 0.3s;
+        }
+
+        .home-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* --- CONTAINER STYLES --- */
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+            border-top: 5px solid #003366;
+        }
+
+        h1 {
+            color: #003366;
+            margin-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        p.subtitle {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* --- FORM ELEMENTS --- */
+        .input-group {
+            position: relative;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #003366;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            margin: 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #003366;
+            box-shadow: 0 0 5px rgba(0, 51, 102, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #003366;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #002244;
+        }
+
+        /* --- DOWNLOAD SECTION --- */
+        .download-section {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px;
+            background: #28a745;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #218838;
+        }
+
+        .success-icon {
+            color: #28a745;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        #confirmation-message {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-section">
+            <i class="fas fa-hospital-symbol" style="font-size: 30px;"></i>
+            <div>
+                <h1>City Civil Government Hospital</h1>
+                <p>Ministry of Health & Family Welfare</p>
+            </div>
+        </div>
+        <a href="Dashboard.html" class="home-btn">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+    </header>
+
+    <div class="container">
+        <h1>City Civil Hospital</h1>
+        <h1>Certificate Portal</h1>
+        <p class="subtitle">Download official Birth & Death certificates</p>
+
+        <div id="certificate-form">
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="name" placeholder="Registered Full Name" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-id-card-alt"></i>
+                <input type="text" id="hospitalId" placeholder="Hospital Registration ID" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fas fa-file-contract"></i>
+                <select id="certificateType" required>
+                    <option value="">Select Certificate Type</option>
+                    <option value="birth">Birth Certificate</option>
+                    <option value="death">Death Certificate</option>
+                </select>
+            </div>
+
+            <button onclick="verifyDetails()">Verify & Download</button>
+        </div>
+
+        <div id="download-section" class="download-section">
+            <i class="fas fa-check-circle success-icon"></i>
+            <p id="confirmation-message"></p>
+            <a id="download-link" class="download-btn" href="#" download>
+                <i class="fas fa-file-pdf"></i> Download Certificate
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function verifyDetails() {
+            // 1. Get values from inputs
+            const nameInput = document.getElementById("name").value.trim();
+            const idInput = document.getElementById("hospitalId").value.trim();
+            const typeInput = document.getElementById("certificateType").value;
+
+            // 2. Simple Check: Are the fields empty?
+            if (nameInput === "" || idInput === "" || typeInput === "") {
+                alert("Please fill in all fields (Name, ID, and Certificate Type).");
+                return;
+            }
+
+            // 3. SUCCESS: Hide Form & Show Download
+            document.getElementById("certificate-form").style.display = "none";
+            document.querySelector(".subtitle").style.display = "none";
+            document.getElementById("download-section").style.display = "block";
+
+            // 4. Update the Message with the User's Name
+            const messageBox = document.getElementById("confirmation-message");
+            const downloadBtn = document.getElementById("download-link");
+
+            if (typeInput === "birth") {
+                messageBox.innerHTML = `<strong>Verification Successful!</strong><br>Birth Certificate for <b>${nameInput}</b> is ready.`;
+                downloadBtn.innerHTML = '<i class="fas fa-baby"></i> Download Birth Certificate';
+            } else {
+                messageBox.innerHTML = `<strong>Verification Successful!</strong><br>Death Certificate for <b>${nameInput}</b> is ready.`;
+                downloadBtn.innerHTML = '<i class="fas fa-ribbon"></i> Download Death Certificate';
+            }
+        }
+    </script>
+</body>
+
+</html>

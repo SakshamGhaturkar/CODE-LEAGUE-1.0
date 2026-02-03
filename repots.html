@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Reports | City Civil Hospital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f0f4f8;
+            background-image: radial-gradient(#dfe7ef 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .step-active { border-color: #2563eb; color: #2563eb; }
+        .step-inactive { border-color: #e2e8f0; color: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <nav class="bg-white shadow-sm border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex justify-between items-center">
+            <a href="Dashboard.html" class="flex items-center gap-2 text-decoration-none">
+                <i class="fas fa-file-medical-alt text-blue-600 text-2xl"></i>
+                <span class="font-bold text-xl text-slate-800">City Hospital <span class="text-blue-600">Lab Reports</span></span>
+            </a>
+            <a href="Dashboard.html" class="text-sm font-medium text-slate-500 hover:text-blue-600">
+                <i class="fas fa-arrow-left mr-1"></i> Back to Home
+            </a>
+        </div>
+    </nav>
+
+    <div class="flex-grow flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-4xl rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row border border-slate-100">
+            
+            <div class="md:w-5/12 bg-slate-50 p-8 border-r border-slate-100 flex flex-col justify-center">
+                <div class="mb-6 text-center">
+                    <img src="https://img.freepik.com/free-vector/medical-report-concept-illustration_114360-2442.jpg" alt="Report Illustration" class="w-48 mx-auto mix-blend-multiply">
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 mb-2">How to get your report?</h3>
+                <ul class="space-y-3 text-sm text-slate-600">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                        <span>Enter your registered Patient Name & DOB.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                        <span>Verify your identity using OTP sent to your Mobile or Email.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                        <span>Reports are available in PDF format for up to 90 days.</span>
+                    </li>
+                </ul>
+                <div class="mt-8 bg-blue-50 p-3 rounded-lg border border-blue-100 text-xs text-blue-700">
+                    <strong>Note:</strong> For reports older than 3 months, please visit the hospital records section physically.
+                </div>
+            </div>
+
+            <div class="md:w-7/12 p-8 md:p-10">
+                <div class="mb-8">
+                    <h1 class="text-2xl font-black text-slate-800">Access Lab Reports</h1>
+                    <p class="text-slate-500 text-sm">Please verify your identity to proceed.</p>
+                </div>
+
+                <form id="reportForm" onsubmit="return false;">
+                    
+                    <div class="mb-5">
+                        <label class="block text-slate-700 text-sm font-bold mb-2">Patient Full Name</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-3 top-3.5 text-slate-400"></i>
+                            <input type="text" placeholder="e.g. Rahul Sharma" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 focus:bg-white transition" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="block text-slate-700 text-sm font-bold mb-2">Date of Birth</label>
+                        <div class="relative">
+                            <i class="fas fa-calendar absolute left-3 top-3.5 text-slate-400"></i>
+                            <input type="date" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 focus:bg-white transition text-slate-600" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-slate-700 text-sm font-bold mb-2">Registered Contact</label>
+                        <div class="flex gap-2 mb-2">
+                            <label class="flex items-center gap-2 p-2 border rounded cursor-pointer w-1/2 justify-center hover:bg-slate-50">
+                                <input type="radio" name="contactType" value="mobile" checked onclick="toggleContact('mobile')"> 
+                                <span class="text-sm font-medium"><i class="fas fa-mobile-alt mr-1"></i> Mobile</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 border rounded cursor-pointer w-1/2 justify-center hover:bg-slate-50">
+                                <input type="radio" name="contactType" value="email" onclick="toggleContact('email')"> 
+                                <span class="text-sm font-medium"><i class="fas fa-envelope mr-1"></i> Email</span>
+                            </label>
+                        </div>
+                        <div class="relative">
+                            <i id="contactIcon" class="fas fa-phone absolute left-3 top-3.5 text-slate-400"></i>
+                            <input id="contactInput" type="tel" placeholder="Enter 10-digit mobile number" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 focus:bg-white transition" required>
+                        </div>
+                    </div>
+
+                    <button id="sendOtpBtn" onclick="sendOTP()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition shadow-md flex items-center justify-center gap-2">
+                        <span>Send Verification OTP</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <div id="otpSection" class="hidden mt-6 pt-6 border-t border-slate-100 animation-fade-in">
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4 flex items-start gap-3">
+                            <i class="fas fa-info-circle text-yellow-600 mt-0.5"></i>
+                            <p class="text-xs text-yellow-800">
+                                An OTP has been sent to your contact details. Valid for 10 minutes. <br>
+                                <strong>(Simulation: Enter '1234')</strong>
+                            </p>
+                        </div>
+                        
+                        <label class="block text-slate-700 text-sm font-bold mb-2">Enter One Time Password (OTP)</label>
+                        <div class="flex gap-3 mb-4">
+                            <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center border-2 border-slate-200 rounded-lg text-xl font-bold focus:border-blue-500 focus:outline-none transition">
+                            <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center border-2 border-slate-200 rounded-lg text-xl font-bold focus:border-blue-500 focus:outline-none transition">
+                            <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center border-2 border-slate-200 rounded-lg text-xl font-bold focus:border-blue-500 focus:outline-none transition">
+                            <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center border-2 border-slate-200 rounded-lg text-xl font-bold focus:border-blue-500 focus:outline-none transition">
+                        </div>
+
+                        <button onclick="downloadReport()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition shadow-md flex items-center justify-center gap-2">
+                            <i class="fas fa-download"></i>
+                            <span>Verify & Download Reports</span>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-slate-500 text-sm">
+        <p>&copy; 2026 City Civil Hospital. All patient data is encrypted.</p>
+    </footer>
+
+    <script>
+        // Toggle between Mobile and Email input
+        function toggleContact(type) {
+            const input = document.getElementById('contactInput');
+            const icon = document.getElementById('contactIcon');
+            
+            if (type === 'mobile') {
+                input.type = 'tel';
+                input.placeholder = 'Enter 10-digit mobile number';
+                icon.className = 'fas fa-phone absolute left-3 top-3.5 text-slate-400';
+            } else {
+                input.type = 'email';
+                input.placeholder = 'Enter registered email address';
+                icon.className = 'fas fa-envelope absolute left-3 top-3.5 text-slate-400';
+            }
+        }
+
+        // Simulate Sending OTP
+        function sendOTP() {
+            const btn = document.getElementById('sendOtpBtn');
+            const otpSection = document.getElementById('otpSection');
+            
+            // Simple validation simulation
+            if(document.getElementById('contactInput').value === "") {
+                alert("Please enter your contact details first.");
+                return;
+            }
+
+            // Button loading state
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            setTimeout(() => {
+                btn.style.display = 'none'; // Hide the send button
+                otpSection.classList.remove('hidden'); // Show OTP section
+                
+                // Focus on first OTP box
+                document.querySelector('.otp-input').focus();
+                alert("OTP Sent Successfully! (Use 1234)");
+            }, 1500);
+        }
+
+        // Auto-focus next OTP input
+        const inputs = document.querySelectorAll('.otp-input');
+        inputs.forEach((input, index) => {
+            input.addEventListener('keyup', (e) => {
+                if (e.target.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+                // Handle backspace
+                if (e.key === "Backspace" && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Simulate Download
+        function downloadReport() {
+            // Check if OTP is entered (Mock check)
+            let otp = "";
+            inputs.forEach(i => otp += i.value);
+            
+            if (otp === "1234") {
+                alert("Identity Verified! Downloading Report...");
+                // Here you would typically trigger the file download
+            } else {
+                alert("Invalid OTP. Please try again.");
+            }
+        }
+    </script>
+</body>
+</html>
