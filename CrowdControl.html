@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Capacity Monitor | City Civil Hospital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('https://designcollaborative.com/wp-content/uploads/2022/06/Rush-Memorial-ICU-Single-Room-1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            /* Added padding-top to account for the new fixed header */
+            padding: 100px 30px 30px 30px; 
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* --- NEW HEADER STYLES --- */
+        header {
+            background-color: #0078d7; /* Matches your card borders */
+            color: white;
+            padding: 15px 30px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+        }
+
+        .header-content h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-content p {
+            margin: 0;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .home-btn {
+            background-color: white;
+            color: #0078d7;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .home-btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* --- EXISTING CARD STYLES --- */
+        .monitor-card {
+            background: rgba(255, 255, 255, 0.95); /* Slight transparency */
+            width: 350px;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            border-top: 5px solid #0078d7; /* Changed border style slightly */
+        }
+
+        .dept-title {
+            color: #0078d7;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .counter-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 15px 0;
+        }
+
+        .capacity-bar-container {
+            background: #e0e0e0;
+            height: 14px;
+            border-radius: 7px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .capacity-bar-fill {
+            height: 100%;
+            background: #0078d7;
+            transition: width 0.5s ease, background-color 0.5s ease;
+        }
+
+        .status-indicator {
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: #fff;
+            font-weight: bold;
+            display: inline-block;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Status Colors */
+        .safe { background-color: #27ae60; } /* Adjusted green for better contrast */
+        .warning { background-color: #f39c12; }
+        .critical { background-color: #c0392b; }
+
+        .footer-note {
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: #555;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+
+        .resource-list {
+            text-align: left;
+            font-size: 0.95rem;
+            color: #333;
+            margin-top: 15px;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .resource-item {
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 4px;
+        }
+
+        .resource-details {
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1><i class="fas fa-hospital-alt"></i> City Civil Government Hospital</h1>
+            <p>Real-Time Capacity Monitoring System</p>
+        </div>
+        <a href="Dashboard.html" class="home-btn">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+    </header>
+
+    <div class="monitor-card">
+        <div class="dept-title">Hospital Overview</div>
+        <div class="counter-display">Occupancy: 80%</div>
+        <div class="capacity-bar-container">
+            <div class="capacity-bar-fill warning" style="width: 80%;"></div>
+        </div>
+        <div class="status-indicator warning">STATUS: LIMITED SPACE</div>
+
+        <ul class="resource-list">
+            <li class="resource-item">Doctors <span class="resource-details">Avail: 600</span></li>
+            <li class="resource-item">Nurses <span class="resource-details">Avail: 1000</span></li>
+            <li class="resource-item">Ventilators <span class="resource-details">45/60</span></li>
+            <li class="resource-item">General Beds <span class="resource-details">750/1000</span></li>
+            <li class="resource-item">ICU Beds <span class="resource-details">90/120</span></li>
+            <li class="resource-item">Oxygen <span class="resource-details">300/400</span></li>
+        </ul>
+
+        <div class="footer-note">Updated: 10:45 AM • Sensor ID: HOSP-01</div>
+    </div>
+
+    <div class="monitor-card">
+        <div class="dept-title">Emergency Room</div>
+        <div class="counter-display">Occupancy: 75%</div>
+        <div class="capacity-bar-container">
+            <div class="capacity-bar-fill critical" style="width: 75%;"></div>
+        </div>
+        <div class="status-indicator critical">STATUS: HIGH DEMAND</div>
+
+        <ul class="resource-list">
+            <li class="resource-item">Doctors <span class="resource-details">Avail: 40</span></li>
+            <li class="resource-item">Nurses <span class="resource-details">Avail: 80</span></li>
+            <li class="resource-item">Trauma Beds <span class="resource-details">50/60</span></li>
+            <li class="resource-item">Ambulances <span class="resource-details">5/12</span></li>
+        </ul>
+
+        <div class="footer-note">Updated: 10:45 AM • Sensor ID: ER-02</div>
+    </div>
+
+    <div class="monitor-card">
+        <div class="dept-title">Pediatrics</div>
+        <div class="counter-display">Occupancy: 60%</div>
+        <div class="capacity-bar-container">
+            <div class="capacity-bar-fill safe" style="width: 60%;"></div>
+        </div>
+        <div class="status-indicator safe">STATUS: STABLE</div>
+
+        <ul class="resource-list">
+            <li class="resource-item">Doctors <span class="resource-details">Avail: 25</span></li>
+            <li class="resource-item">Nurses <span class="resource-details">Avail: 40</span></li>
+            <li class="resource-item">NICU Beds <span class="resource-details">12/20</span></li>
+            <li class="resource-item">General Beds <span class="resource-details">30/50</span></li>
+        </ul>
+
+        <div class="footer-note">Updated: 10:45 AM • Sensor ID: PED-03</div>
+    </div>
+
+</body>
+
+</html>

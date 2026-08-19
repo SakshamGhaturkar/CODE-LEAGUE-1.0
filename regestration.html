@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration | City Civil Hospital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="Dashboard.html">
+    
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-100 flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-slate-900 text-white hidden md:flex flex-col shadow-2xl">
+        <a href="Dashboard.html" class="h-16 flex items-center justify-center border-b border-slate-700 bg-slate-800 hover:bg-slate-700 transition">
+            <span class="text-xl font-bold tracking-wider">CIVIL CITY HOSPOITAL </span>
+        </a>
+        
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li>
+                    <a href="Dashboard.html" class="flex items-center gap-3 px-6 py-3 bg-blue-700 text-white border-r-4 border-blue-400 hover:bg-blue-600 transition">
+                        <i class="fas fa-home w-5"></i> 
+                        Back to Home
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="p-4 border-t border-slate-700">
+            <div class="text-xs text-slate-500 text-center">System v1.0</div>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        
+        <header class="h-16 bg-white shadow-sm flex items-center justify-between px-6 z-10">
+            <a href="Dashboard.html" class="flex items-center gap-3 text-decoration-none group">
+                <i class="fas fa-hospital text-blue-800 text-2xl group-hover:text-blue-600 transition"></i>
+                <h1 class="text-2xl font-black text-blue-900 tracking-tight group-hover:text-blue-700 transition">CITY CIVIL HOSPITAL</h1>
+            </a>
+
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <img src="https://i.pravatar.cc/150?u=admin" class="w-8 h-8 rounded-full border border-slate-300">
+                    <span class="text-sm font-semibold text-slate-700">Registration Desk</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-6 md:p-8">
+            <div class="max-w-5xl mx-auto bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+                
+                <div class="bg-blue-50 px-8 py-6 border-b border-blue-100 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-bold text-blue-900">New Patient Registration</h2>
+                        <p class="text-sm text-blue-600">Enter patient details accurately for hospital records.</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-xs font-bold text-slate-500 uppercase">Registration ID</span>
+                        <span class="text-lg font-mono font-bold text-slate-800">CCH-2026-8901</span>
+                    </div>
+                </div>
+
+                <form action="/submit_registration" method="POST" class="p-8">
+                    
+                    <div class="mb-8">
+                        <h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4 border-b pb-2">
+                            <span class="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span> 
+                            Personal Information
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">First Name</label>
+                                <input type="text" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="John" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Last Name</label>
+                                <input type="text" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Doe" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Date of Birth</label>
+                                <input type="date" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none text-slate-600" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Gender</label>
+                                <select class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Marital Status</label>
+                                <select class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+                                    <option>Single</option>
+                                    <option>Married</option>
+                                    <option>Divorced</option>
+                                    <option>Widowed</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Occupation</label>
+                                <input type="text" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. Engineer">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4 border-b pb-2">
+                            <span class="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span> 
+                            Contact & Address
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Mobile Number</label>
+                                <input type="tel" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="+91 98765 43210">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Email Address</label>
+                                <input type="email" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="patient@example.com">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Residential Address</label>
+                                <textarea rows="2" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="House No, Street Name, Area..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">City</label>
+                                <input type="text" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" value="Nagpur">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Pincode</label>
+                                <input type="text" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4 border-b pb-2">
+                            <span class="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span> 
+                            Medical Details
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Blood Group</label>
+                                <select class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+                                    <option>A+</option><option>B+</option><option>O+</option><option>AB+</option><option>Unknown</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Emergency Contact</label>
+                                <input type="text" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">ID Proof Type</label>
+                                <select class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none">
+                                    <option>Aadhar Card</option><option>PAN Card</option><option>Driving License</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-3">
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Known Allergies / Chronic Illness</label>
+                                <textarea rows="2" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. Penicillin allergy, Diabetes..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-4 pt-4 border-t border-slate-100">
+                        <a href="index.html" class="px-6 py-2.5 rounded text-slate-600 font-bold hover:bg-slate-100 transition no-underline">Cancel</a>
+                        <button type="submit" class="px-8 py-2.5 rounded bg-green-600 text-white font-bold hover:bg-green-700 shadow-md hover:shadow-lg transition flex items-center gap-2">
+                            <i class="fas fa-save"></i> Save & Register
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+            
+            <p class="text-center text-slate-400 text-sm mt-8 pb-4">© 2026 City Civil Hospital Management System</p>
+        </main>
+    </div>
+
+</body>
+</html>

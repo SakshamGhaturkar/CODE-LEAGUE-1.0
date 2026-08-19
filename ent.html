@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENT Department | City Civil Hospital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-bg {
+            background-color: #581c87; /* Purple 900 */
+            background-image: linear-gradient(135deg, #581c87 0%, #4338ca 100%);
+        }
+        .wave-pattern {
+            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 10px, transparent 10px, transparent 20px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="Dashboard.html" class="flex items-center gap-2 text-decoration-none">
+                        <i class="fas fa-ear-listen text-purple-600 text-3xl"></i>
+                        <span class="font-bold text-xl text-slate-800">City Civil Hospital <span class="text-purple-600">ENT</span></span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="Dashboard.html" class="text-gray-600 hover:text-purple-600 font-medium hidden md:block">Home</a>
+                    <a href="#services" class="text-gray-600 hover:text-purple-600 font-medium hidden md:block">Treatments</a>
+                    <a href="#doctors" class="text-gray-600 hover:text-purple-600 font-medium hidden md:block">Specialists</a>
+                    <button class="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 text-sm font-bold shadow-sm transition">
+                        Hearing Test
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-bg text-white py-16 relative overflow-hidden wave-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-12 relative z-10">
+            <div class="md:w-1/2">
+                <span class="bg-indigo-400 text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Otorhinolaryngology</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight mt-3">
+                    Advanced Care for <br/> Ear, Nose & Throat.
+                </h1>
+                <p class="text-indigo-100 text-lg mb-8 leading-relaxed">
+                    We provide comprehensive diagnostic and surgical treatments for sinusitis, hearing loss, vertigo, and voice disorders using the latest endoscopic technology.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#doctors" class="bg-white text-purple-900 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition shadow-lg">Find a Doctor</a>
+                    <a href="#services" class="border-2 border-white text-white px-6 py-3 rounded-lg font-bold hover:bg-white/10 transition">Procedures</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://img.freepik.com/free-photo/doctor-examining-patient-s-ear_1098-18301.jpg" alt="ENT Examination" class="rounded-xl shadow-2xl border-4 border-white/20 max-h-96 w-full object-cover">
+            </div>
+        </div>
+    </div>
+
+    <section id="services" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">Our Services</h2>
+                <div class="h-1 w-16 bg-purple-600 mx-auto mt-4 rounded"></div>
+                <p class="text-slate-500 mt-4">Specialized care for head and neck conditions.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-purple-50 p-6 rounded-2xl border border-purple-100 hover:shadow-lg transition group">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4 text-purple-600 text-xl shadow-sm">
+                        <i class="fas fa-ear-deaf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Micro-Ear Surgery</h3>
+                    <p class="text-slate-600 text-sm">Tympanoplasty (Eardrum repair) and Mastoidectomy performed using high-precision microscopes.</p>
+                </div>
+
+                <div class="bg-purple-50 p-6 rounded-2xl border border-purple-100 hover:shadow-lg transition group">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4 text-purple-600 text-xl shadow-sm">
+                        <i class="fas fa-head-side-mask"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Sinus Surgery (FESS)</h3>
+                    <p class="text-slate-600 text-sm">Functional Endoscopic Sinus Surgery for chronic sinusitis and nasal polyps removal.</p>
+                </div>
+
+                <div class="bg-purple-50 p-6 rounded-2xl border border-purple-100 hover:shadow-lg transition group">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4 text-purple-600 text-xl shadow-sm">
+                        <i class="fas fa-wave-square"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Audiometry</h3>
+                    <p class="text-slate-600 text-sm">Sound-proof lab for Pure Tone Audiometry (Hearing Tests) and Impedance measurement.</p>
+                </div>
+
+                <div class="bg-purple-50 p-6 rounded-2xl border border-purple-100 hover:shadow-lg transition group">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4 text-purple-600 text-xl shadow-sm">
+                        <i class="fas fa-bacteria"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Tonsils & Adenoids</h3>
+                    <p class="text-slate-600 text-sm">Coblation and laser surgery for Tonsillectomy and Adenoidectomy with minimal bleeding.</p>
+                </div>
+
+                <div class="bg-purple-50 p-6 rounded-2xl border border-purple-100 hover:shadow-lg transition group">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4 text-purple-600 text-xl shadow-sm">
+                        <i class="fas fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Voice Disorders</h3>
+                    <p class="text-slate-600 text-sm">Video Laryngoscopy for vocal cord nodules, hoarseness, and speech therapy.</p>
+                </div>
+
+                <div class="bg-purple-50 p-6 rounded-2xl border border-purple-100 hover:shadow-lg transition group">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4 text-purple-600 text-xl shadow-sm">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Vertigo Clinic</h3>
+                    <p class="text-slate-600 text-sm">Diagnosis and management of giddiness, balance disorders, and positional vertigo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="https://img.freepik.com/free-photo/hearing-test-doctor_23-2149195325.jpg" alt="Audiology Lab" class="rounded-2xl shadow-xl w-full border-4 border-white">
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Advanced Audiology & Speech Lab</h2>
+                <p class="text-slate-600 mb-6 text-lg">We offer a complete range of diagnostic services to detect hearing impairment in newborns, adults, and the elderly.</p>
+                
+                <ul class="space-y-4">
+                    <li class="flex items-center text-slate-700 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
+                        <i class="fas fa-check-circle text-purple-500 mr-3 text-xl"></i> 
+                        <span><strong>Digital Hearing Aids:</strong> Trial and fitting of the latest invisible hearing aids.</span>
+                    </li>
+                    <li class="flex items-center text-slate-700 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
+                        <i class="fas fa-check-circle text-purple-500 mr-3 text-xl"></i> 
+                        <span><strong>BERA / OAE Tests:</strong> Essential hearing screening for newborn babies.</span>
+                    </li>
+                    <li class="flex items-center text-slate-700 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
+                        <i class="fas fa-check-circle text-purple-500 mr-3 text-xl"></i> 
+                        <span><strong>Sleep Study:</strong> Diagnosis for snoring and Sleep Apnea disorders.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-slate-800 mb-10 text-center">Our ENT Surgeons</h2>
+            <div id="ent-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-white py-10 border-t-4 border-purple-600">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-400 mb-4">Department of ENT (Otorhinolaryngology) - City Civil Government Hospital</p>
+            <p class="text-slate-600 text-sm">© 2026 Dept of Health Services. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const grid = document.getElementById('ent-grid');
+        
+        // Data for ENT Doctors
+        const doctors = [
+            { name: "Dr. Mahesh Gupta", deg: "MS (ENT), DNB", exp: "16 Years", role: "HOD & Surgeon" },
+            { name: "Dr. N. Reddy", deg: "MBBS, DLO", exp: "12 Years", role: "ENT Consultant" },
+            { name: "Dr. Sarah Khan", deg: "Ph.D Audiology", exp: "8 Years", role: "Audiologist" },
+            { name: "Dr. Sameer Patil", deg: "MS (ENT), Fellowship in Rhinoplasty", exp: "10 Years", role: "Rhinoplasty Surgeon" },
+            { name: "Dr. Anita Desai", deg: "MS (ENT)", exp: "14 Years", role: "Voice Specialist" }
+        ];
+
+        let html = "";
+        
+        doctors.forEach((doc, index) => {
+            html += `
+                <div class="bg-white rounded-xl p-6 border border-purple-100 shadow-sm hover:shadow-lg transition flex flex-col items-start gap-3">
+                    <div class="flex items-center gap-4 w-full">
+                        <img src="https://i.pravatar.cc/150?u=${index + 900}" class="w-16 h-16 rounded-full border-2 border-purple-100 object-cover" alt="${doc.name}">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">${doc.name}</h3>
+                            <span class="bg-purple-50 text-purple-700 text-xs font-bold px-2 py-1 rounded">${doc.deg}</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-slate-500 text-sm w-full border-t border-slate-50 pt-3">${doc.role}</p>
+                    <div class="flex justify-between items-center w-full mt-2">
+                        <span class="text-xs text-slate-400 font-semibold"><i class="fas fa-clock mr-1"></i> ${doc.exp} Exp.</span>
+                        <a href="#" class="text-purple-600 text-sm font-bold hover:underline">View Profile</a>
+                    </div>
+                </div>
+            `;
+        });
+        
+        grid.innerHTML = html;
+    </script>
+
+</body>
+</html>

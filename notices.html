@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tender Notices | City Civil Hospital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- GLOBAL RESET --- */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8; /* Standard slate background */
+            margin: 0;
+            padding: 0;
+            color: #333;
+            padding-top: 80px; /* Space for fixed header */
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* --- OFFICIAL HEADER STYLES --- */
+        header {
+            background-color: #003366; /* Official Hospital Blue */
+            color: white;
+            padding: 15px 30px;
+            width: 100%;
+            height: 80px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .logo-section p {
+            margin: 0;
+            font-size: 11px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .home-btn {
+            background-color: white;
+            color: #003366;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: background 0.3s;
+        }
+
+        .home-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            max-width: 1000px;
+            width: 90%;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #003366;
+        }
+
+        h1 {
+            color: #003366;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        p.intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        /* --- TENDER LIST STYLES --- */
+        .tender-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tender-list li {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-left: 5px solid #003366; /* Accent color */
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .tender-list li:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .tender-info {
+            flex: 1;
+        }
+
+        .tender-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge {
+            font-size: 10px;
+            background-color: #28a745;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .tender-meta {
+            font-size: 0.85rem;
+            color: #666;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tender-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .download-btn {
+            padding: 10px 20px;
+            background: #003366;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+            white-space: nowrap;
+            margin-left: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-btn:hover {
+            background: #002244;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .tender-list li {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .download-btn {
+                margin-left: 0;
+                margin-top: 15px;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-section">
+            <i class="fas fa-hospital-symbol" style="font-size: 30px;"></i>
+            <div>
+                <h1>City Civil Government Hospital</h1>
+                <p>Ministry of Health & Family Welfare</p>
+            </div>
+        </div>
+        <a href="Dashboard.html" class="home-btn">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+    </header>
+
+    <div class="container">
+        <h1> City Civil Hospital</h1>
+        <h1><i class="fas fa-file-signature"></i> Tender Notices</h1>
+        <p class="intro">
+            Current open tenders and procurement notices issued by City Civil Hospital.<br>
+            Please download the documents for submission details.
+        </p>
+
+        <ul class="tender-list">
+            
+            <li>
+                <div class="tender-info">
+                    <div class="tender-title">
+                        Supply of Advanced Medical Equipment
+                        <span class="badge">Active</span>
+                    </div>
+                    <div class="tender-meta">
+                        <span><i class="fas fa-hashtag text-blue-500"></i> ID: TND-2026-001</span>
+                        <span><i class="far fa-calendar-alt text-blue-500"></i> Issued: 01-Feb-2026</span>
+                        <span style="color: #d9534f; font-weight: bold;"><i class="far fa-clock"></i> Closes: 15-Feb-2026</span>
+                    </div>
+                </div>
+                <a href="#" class="download-btn" onclick="alert('Downloading PDF...')">
+                    <i class="fas fa-file-pdf"></i> Download PDF
+                </a>
+            </li>
+
+            <li>
+                <div class="tender-info">
+                    <div class="tender-title">
+                        Hospital Furniture Procurement
+                        <span class="badge">Active</span>
+                    </div>
+                    <div class="tender-meta">
+                        <span><i class="fas fa-hashtag text-blue-500"></i> ID: TND-2026-002</span>
+                        <span><i class="far fa-calendar-alt text-blue-500"></i> Issued: 02-Feb-2026</span>
+                        <span style="color: #d9534f; font-weight: bold;"><i class="far fa-clock"></i> Closes: 18-Feb-2026</span>
+                    </div>
+                </div>
+                <a href="#" class="download-btn" onclick="alert('Downloading PDF...')">
+                    <i class="fas fa-file-pdf"></i> Download PDF
+                </a>
+            </li>
+
+            <li>
+                <div class="tender-info">
+                    <div class="tender-title">
+                        Annual Maintenance Contract (ICU)
+                        <span class="badge" style="background-color: #f0ad4e; color: black;">Closing Soon</span>
+                    </div>
+                    <div class="tender-meta">
+                        <span><i class="fas fa-hashtag text-blue-500"></i> ID: TND-2026-003</span>
+                        <span><i class="far fa-calendar-alt text-blue-500"></i> Issued: 03-Feb-2026</span>
+                        <span style="color: #d9534f; font-weight: bold;"><i class="far fa-clock"></i> Closes: 10-Feb-2026</span>
+                    </div>
+                </div>
+                <a href="#" class="download-btn" onclick="alert('Downloading PDF...')">
+                    <i class="fas fa-file-pdf"></i> Download PDF
+                </a>
+            </li>
+
+            <li>
+                <div class="tender-info">
+                    <div class="tender-title">
+                        Pharmacy Supply Chain Logistics
+                        <span class="badge">Active</span>
+                    </div>
+                    <div class="tender-meta">
+                        <span><i class="fas fa-hashtag text-blue-500"></i> ID: TND-2026-004</span>
+                        <span><i class="far fa-calendar-alt text-blue-500"></i> Issued: 05-Feb-2026</span>
+                        <span style="color: #d9534f; font-weight: bold;"><i class="far fa-clock"></i> Closes: 25-Feb-2026</span>
+                    </div>
+                </div>
+                <a href="#" class="download-btn" onclick="alert('Downloading PDF...')">
+                    <i class="fas fa-file-pdf"></i> Download PDF
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+</body>
+
+</html>

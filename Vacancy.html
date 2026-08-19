@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Recruitment & Vacancies</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #006699;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            /* Added relative positioning to allow the home button to sit absolutely inside */
+            position: relative; 
+        }
+
+        /* --- NEW HOME BUTTON STYLES --- */
+        .home-btn {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            background-color: white;
+            color: #006699;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .home-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Responsive adjustment for small screens */
+        @media (max-width: 600px) {
+            .home-btn {
+                position: static;
+                display: block;
+                width: 150px;
+                margin: 10px auto 0 auto;
+                transform: none;
+            }
+        }
+
+        h1, h2 {
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .job-listing {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .job-listing h3 {
+            margin-top: 0;
+            color: #006699;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #006699;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .apply-btn:hover {
+            background-color: #004466;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>City Hospital</h1>
+        <p>Recruitment & Vacancy Announcements</p>
+        
+        <a href="Dashboard.html" class="home-btn">&#8592; Back to Home</a>
+    </header>
+
+    <div class="container">
+        <h2>Current Openings</h2>
+
+        <div class="job-listing">
+            <h3>Staff Nurse</h3>
+            <p><strong>Department:</strong> General Ward</p>
+            <p><strong>Qualifications:</strong> B.Sc Nursing / GNM with valid registration</p>
+            <p><strong>Experience:</strong> Minimum 2 years preferred</p>
+            <a href="apply.html" class="apply-btn">Apply Now</a>
+        </div>
+
+        <div class="job-listing">
+            <h3>Resident Doctor</h3>
+            <p><strong>Department:</strong> Emergency</p>
+            <p><strong>Qualifications:</strong> MBBS with valid license</p>
+            <p><strong>Experience:</strong> Freshers welcome</p>
+            <a href="apply.html" class="apply-btn">Apply Now</a>
+        </div>
+
+        <div class="job-listing">
+            <h3>Lab Technician</h3>
+            <p><strong>Department:</strong> Pathology</p>
+            <p><strong>Qualifications:</strong> Diploma/Degree in Medical Lab Technology</p>
+            <p><strong>Experience:</strong> 1–3 years</p>
+            <a href="apply.html" class="apply-btn">Apply Now</a>
+        </div>
+
+        <br>
+        <hr style="border: 0; border-top: 1px solid #ccc;">
+        <br>
+
+        <h2>How to Apply</h2>
+        <p>Interested candidates can apply online using the "Apply Now" button above or send their updated resume to <strong>hr@cityhospital.com</strong>.</p>
+        <p>For queries, contact our HR department at <strong>+91-9876543210</strong>.</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 City Hospital | All Rights Reserved</p>
+    </footer>
+
+</body>
+
+</html>

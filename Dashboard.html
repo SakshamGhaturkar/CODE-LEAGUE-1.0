@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Civil Govt. Hospital Portal</title>
+    <style>
+        /* CSS Reset & Basic Styling */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f4f4; color: #333; }
+
+        /* Header Section */
+        header {
+            background-color: #b30000; /* Official Blue */
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-area h1 { font-size: 24px; font-weight: bold; }
+        .logo-area p { font-size: 14px; opacity: 0.9; }
+        .helpline { text-align: right; }
+        .helpline span { display: block; font-size: 18px; font-weight: bold; color: #ffcc00; }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #003366; /* Darker Blue */
+            padding: 10px;
+        }
+        nav ul { list-style: none; text-align: center; }
+        nav ul li { display: inline; margin: 0 15px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 500; font-size: 16px; }
+        nav ul li a:hover { text-decoration: underline; color: #ffcc00; }
+
+        /* Scrolling Notice Board (Marquee) */
+        .notice-board {
+            background-color: #ffeb3b;
+            color: #d32f2f;
+            padding: 8px;
+            font-weight: bold;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        /* --- SIDEBAR STYLES --- */
+        .sidebar {
+            height: 100%;
+            width: 0;           /* Start hidden */
+            position: fixed;    /* FIXED is required for it to float over content */
+            z-index: 1000;      /* High z-index to sit on top of everything */
+            top: 0;
+            left: 0;
+            background-color: #003366; /* Match your nav color */
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.5);
+        }
+
+        .sidebar a {
+            padding: 8px 8px 8px 32px;
+            text-decoration: none;
+            font-size: 18px;
+            color: #f1f1f1;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: #ffcc00;
+        }
+
+        .sidebar .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+        }
+
+        /* Hamburger Button Style */
+        .openbtn {
+            font-size: 20px;
+            cursor: pointer;
+            background-color: #4edce0;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            margin-left: 10px;
+        }
+        .openbtn:hover {
+            background-color: #003366;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            transition: margin-left .5s; /* For the push effect */
+        }
+
+        .main-content { flex: 3; }
+        
+        /* Section Cards */
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-top: 4px solid #0056b3;
+        }
+        h2 { color: #0056b3; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+        /* OPD Table */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #0056b3; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Department Grid */
+        .dept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .dept-box {
+            background: #e3f2fd;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #003366;
+            cursor: pointer;
+        }
+        .dept-box:hover { background: #bbdefb; }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body id="main">
+
+    <header>
+        <div class="logo-area">
+            <h1><b>City Civil Government Hospital</b></h1>
+            <p>Ministry of Health & Family Welfare</p>
+            <p>Address: Near Higna T point, Higna-Wadi Road, Nagpur-440016</p>
+            <p>Contanct Number: +91-9225539771  +91-8208672285</p>
+        </div>
+        <div class="helpline">
+            Emergency Helpline:
+            <span>108 / 102</span>
+            Emergency Ambulance: <span>+91-9028605301</span>
+            <button class="openbtn" onclick="openNav()"> &#9776; Menu </button>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="Dashboard.html">Home</a></li>
+            <li><a href="contact.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="Emergengy.html">Emergency Case</a></li>
+        </ul>
+    </nav>
+
+    <div id="mySidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <a href="Dashboard.html">Home</a>
+        <a href="regestration.html">Registration Module</a>
+        <a href="Login Portal.html">Patient Login</a>
+        <a href="appoitment.html">Appointment Schedule</a>
+        <a href="CrowdControl.html"> Available Slots</a>
+        <a href="doctor ava.html">Doctor Availability</a> 
+        <a href="repots.html">Download Reports</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <div id="bell-container" class="bell-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+            </div>
+            <h2 style="margin: 0;">Hospital Updates</h2>
+        </div>
+        <a href="notices.html"><span id="active-count" class="pulse-badge">4 New</span></a>
+    </div>
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+    <div id="dashboard-notifications">
+        </div>
+</div>
+    <div class="notice-board">
+        <marquee behavior="scroll" direction="left">
+            Welcome to City Hospital Services... Open 24/7! Free of charge booking services.
+        </marquee>
+    </div>
+
+    <div class="container">
+        
+        <div class="main-content">
+            <div class="card">
+                <h2>Welcome to City Civil Hospital</h2>
+            </div>
+
+            <div class="card">
+                <h2>Our Departments</h2>
+                <div class="dept-grid">
+                    <a href="medicine.html" class="dept-box">General Medicine</a>
+                    <a href="Orthopedics.html"class="dept-box">Orthopedics</a>
+                    <a href="cardiology.html" class="dept-box">Cardiology</a>
+                    <a href="pediatrics.html"class="dept-box">Pediatrics</a>
+                    <a href="gynecology.html" class="dept-box">Gynecology</a>
+                    <a href="ent.html"class="dept-box">ENT</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>OPD Schedule (Out Patient Department)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Department</th>
+                            <th>Doctor Name</th>
+                            <th>Days</th>
+                            <th>Timings</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Gen. Medicine</td>
+                            <td>Dr. R. Sharma</td>
+                            <td>Mon - Sat</td>
+                            <td>9:00 AM - 1:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Orthopedics</td>
+                            <td>Dr. A. Patil</td>
+                            <td>Mon, Wed, Fri</td>
+                            <td>10:00 AM - 2:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Dental</td>
+                            <td>Dr. S. Khan</td>
+                            <td>Tue, Thu, Sat</td>
+                            <td>9:00 AM - 12:00 PM</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Important Links</h2>
+                <ul style="padding-left: 20px; color: #0056b3;">
+                    <li><a href="bloodreport.html">Download Blood Report</a></li>
+                    <li><a href="certificate.html">Birth/Death Certificate</a></li>
+                    <li><a href="notices.html">Tender Notices</a></li>
+                    <li><a href="Vacancy.html">Vacancy / Recruitment</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+<div id="chat-trigger" onclick="toggleChat()">
+    <div id="hospital-ai-widget">
+        <span id="trigger-icon">🏥</span>
+    </div>
+
+    <div id="chat-container" class="hidden">
+        <div id="chat-header">
+            <h4>Medical Helpdesk</h4>
+            <button onclick="toggleChat()">×</button>
+        </div>
+        <div id="chat-messages">
+            <div class="bot-msg">Welcome. How can I assist with your medical or facility inquiries today?</div>
+        </div>
+        <div id="chat-input-area">
+            <input type="text" id="user-input" placeholder="Ask about appointments, ER, or translations..." onkeydown="if(event.key==='Enter') processChat()">
+            <button onclick="processChat()">Send</button>
+        </div>
+    </div>
+</div>
+<style>
+    /* Styling for the Medical AI Widget */
+    #hospital-ai-widget { font-family: 'Segoe UI', sans-serif; }
+    #chat-trigger { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: #0056b3; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 999; transition: transform 0.3s; }
+    #chat-trigger:hover { transform: scale(1.1); }
+    #chat-container { position: fixed; bottom: 90px; right: 20px; width: 320px; height: 450px; background: white; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.2); display: flex; flex-direction: column; z-index: 1000; overflow: hidden; transition: 0.3s; }
+    .hidden { display: none !important; opacity: 0; }
+    #chat-header { background: #0056b3; color: white; padding: 12px; display: flex; justify-content: space-between; align-items: center; }
+    #chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f9f9f9; }
+    .bot-msg, .user-msg { padding: 10px; border-radius: 8px; max-width: 80%; font-size: 14px; line-height: 1.4; }
+    .bot-msg { background: #e3eefc; align-self: flex-start; border: 1px solid #cce0ff; }
+    .user-msg { background: #0056b3; color: white; align-self: flex-end; }
+    #chat-input-area { display: flex; padding: 10px; border-top: 1px solid #eee; background: white; }
+    #user-input { flex: 1; border: 1px solid #ddd; padding: 8px; border-radius: 4px; outline: none; }
+</style>
+
+<script>
+    function toggleChat() {
+        const chat = document.getElementById('chat-container');
+        chat.classList.toggle('hidden');
+    }
+
+    async function processChat() {
+        const input = document.getElementById('user-input');
+        const messages = document.getElementById('chat-messages');
+        const text = input.value.trim();
+        
+        if (!text) return;
+
+        // 1. Add User Message
+        addBubble('user-msg', text);
+        input.value = '';
+
+        // 2. Thinking State
+        const thinkingId = 'think-' + Date.now();
+        addBubble('bot-msg', '...', thinkingId);
+
+        // 3. AI Logic (Connect to your Python/Local API)
+        try {
+            const response = await fetch('http://localhost:5000/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: text })
+            });
+            const data = await response.json();
+            document.getElementById(thinkingId).innerText = data.reply;
+        } catch (e) {
+            // Local fallback logic if server is disconnected
+            document.getElementById(thinkingId).innerText = "I'm processing your request. For general info, please check our Patient Portal or ask about specific department hours.";
+        }
+    }
+
+    function addBubble(className, text, id = null) {
+        const div = document.createElement('div');
+        div.className = className;
+        if(id) div.id = id;
+        div.innerText = text;
+        const chat = document.getElementById('chat-messages');
+        chat.appendChild(div);
+        chat.scrollTop = chat.scrollHeight;
+    }
+</script>
+
+    <script>
+        function openNav() {
+            document.getElementById("mySidebar").style.width = "250px";
+            // Optional: If you want the page to push to the right, uncomment the next line
+            // document.getElementById("main").style.marginLeft = "250px";
+        }
+
+        function closeNav() {
+            document.getElementById("mySidebar").style.width = "0";
+            // Optional: If you enabled the push effect above, uncomment this too
+            // document.getElementById("main").style.marginLeft = "0";
+        }
+    </script>
+
+</body>
+</html>
+
+
+
